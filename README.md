@@ -2,6 +2,9 @@
 
 ![Concept art: A blond action hero unloads a chaingun at an alien brute on a shattered city avenue, a truck burning behind.](docs/concept-art.svg)
 
+
+![duke-nukem-critical-mass Architecture](docs/architecture.svg)
+
 ## Overview
 
 Duke Nukem: Critical Mass is a third-person action game for Nintendo
