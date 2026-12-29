@@ -2,8 +2,29 @@
 
 ![Concept art: A blond action hero unloads a chaingun at an alien brute on a shattered city avenue, a truck burning behind.](docs/concept-art.svg)
 
-
 ![duke-nukem-critical-mass Architecture](docs/architecture.svg)
+
+<details>
+<summary>Technical Architecture &amp; Audit Flowchart (Mermaid)</summary>
+
+```mermaid
+flowchart TB
+    subgraph Entry["1. Entry & Interface (JavaScript/HTML)"]
+        UI["sim.js, render.js"]
+    end
+    subgraph Core["2. Audited Code Modules"]
+        Logic["create, start, toast, burst"]
+    end
+    subgraph Data["3. State, Assets & Integrations"]
+        Store["Stripe"]
+        Audit["[AUDIT] No CI/CD workflow (.github/workflows)"]
+    end
+    UI -->|"Invokes / Events"| Logic
+    Logic -->|"Reads / Writes"| Store
+    Logic -.->|"Audit Finding"| Audit
+```
+
+</details>
 
 ## Overview
 
