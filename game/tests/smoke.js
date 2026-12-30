@@ -52,5 +52,12 @@ for(let i=0;i<4000&&s4.phase==='play';i++){
   SIM.step(s4,NOP,1/60);
 }
 ok(s4.phase==='lose','lethal -> lose');
+// page shell: canvas plus every script, in dependency order
+const fs=require('fs'),path=require('path');
+const page=path.join(__dirname,'..','index.html');
+const html=fs.existsSync(page)?fs.readFileSync(page,'utf8'):'';
+ok(/<canvas id="game" width="480" height="640">/.test(html),'index.html has the game canvas');
+const scripts=[...html.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]);
+ok(scripts.join()==='js/data.js,js/sim.js,js/render.js,js/game.js','index.html loads scripts in order');
 console.log(`\n${pass} pass, ${fail} fail`);
 process.exit(fail?1:0);

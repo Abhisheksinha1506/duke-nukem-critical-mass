@@ -55,7 +55,7 @@ level layouts.
 Open `game/index.html` in a modern browser — no build step, no
 dependencies, no network access. The simulation core is DOM-free so
 it can be tested headlessly: `node game/tests/smoke.js` runs the
-full 11-check suite including a complete winning run and a lethal
+full 13-check suite including a complete winning run and a lethal
 death path. For lint: `node --check` on each file under `game/js/`
 and `game/tests/`.
 
@@ -78,7 +78,7 @@ game/
   js/sim.js         — headless sim: combat, AI, waves, boss, powerups
   js/render.js      — sci-fi arena renderer + HUD
   js/game.js        — input handling, title/overlay screens
-  tests/smoke.js    — 11-check headless suite
+  tests/smoke.js    — 13-check headless suite
 docs/               — build plan, known issues, playtest notes
 wiki/               — design documentation pages
 ```
